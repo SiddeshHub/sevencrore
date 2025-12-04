@@ -1,0 +1,764 @@
+@page
+@model ElevatorInstallationModel
+@{
+    ViewData["Title"] = "Elevator Installation Showcase - Seven Crores Elevators";
+    Layout = "_Layout";
+}
+
+<style>
+/* Modern Professional Installation Showcase Design */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: #f8f9fa;
+}
+
+/* Hero Section */
+.installation-hero {
+    height: 50vh;
+    background: linear-gradient(rgba(0, 26, 57, 0.8), rgba(0, 26, 57, 0.9)), url('/instaletion/instaletion.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 1000px;
+    padding: 0 20px;
+    position: relative;
+    z-index: 2;
+    animation: fadeInUp 1s ease-out;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+}
+
+.hero-subtitle {
+    font-size: 1.4rem;
+    font-weight: 300;
+    margin-bottom: 30px;
+    opacity: 0.95;
+    letter-spacing: 1px;
+}
+
+/* Container */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Section Styles */
+.section {
+    padding: 80px 0;
+    background: #ffffff;
+}
+
+.section:nth-child(even) {
+    background: #f8f9fa;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-title {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #001a39;
+    margin-bottom: 20px;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #d9b44a, #f4d03f);
+    border-radius: 2px;
+}
+
+.section-subtitle {
+    font-size: 1.2rem;
+    color: #666;
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.8;
+}
+
+/* Main Image Showcase */
+.main-image-showcase {
+    margin: 60px 0;
+    text-align: center;
+}
+
+.main-showcase-image {
+    width: 100%;
+    max-height: 700px;
+    object-fit: contain;
+    border-radius: 20px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+    transition: transform 0.8s ease;
+}
+
+.main-showcase-image:hover {
+    transform: scale(1.02);
+}
+
+/* Installation Gallery Grid */
+.installation-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 30px;
+    margin: 60px 0;
+}
+
+.gallery-item {
+    position: relative;
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    transition: all 0.5s ease;
+}
+
+.gallery-item:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+}
+
+.gallery-image {
+    width: 100%;
+    height: 350px;
+    object-fit: contain;
+    object-position: center;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.gallery-caption {
+    padding: 25px;
+    text-align: center;
+}
+
+.gallery-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #001a39;
+    margin-bottom: 10px;
+}
+
+.gallery-description {
+    font-size: 1rem;
+    color: #666;
+    line-height: 1.6;
+}
+
+/* Installation Process Cards */
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 40px;
+    margin: 60px 0;
+}
+
+.process-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    border-radius: 25px;
+    padding: 40px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e9ecef;
+    transition: all 0.5s ease;
+    position: relative;
+    overflow: hidden;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.process-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #d9b44a, #f4d03f);
+}
+
+.process-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+}
+
+.process-number {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #d9b44a, #f4d03f);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #001a39;
+    box-shadow: 0 5px 15px rgba(217, 180, 74, 0.3);
+}
+
+.process-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #001a39;
+    margin-bottom: 20px;
+    padding-right: 60px;
+}
+
+.process-description {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.process-details {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #666;
+}
+
+/* Animations */
+@@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeInUp 0.8s ease-out;
+}
+
+/* Responsive Design */
+@@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .section-title {
+        font-size: 2.2rem;
+    }
+    
+    .installation-gallery {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+    
+    .process-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .process-card {
+        padding: 30px 25px;
+    }
+    
+    .process-title {
+        font-size: 1.5rem;
+    }
+    
+    .gallery-image {
+        height: 280px;
+    }
+}
+
+@@media (max-width: 480px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .section {
+        padding: 60px 0;
+    }
+    
+    .process-card {
+        padding: 25px 20px;
+    }
+    
+    .gallery-image {
+        height: 250px;
+        padding: 15px;
+    }
+}
+</style>
+
+<!-- Hero Section -->
+<section class="installation-hero">
+    <div class="hero-content">
+        <h1 class="hero-title">Elevator Installation Showcase</h1>
+        <p class="hero-subtitle">Complete Technical Installation Process with Premium Quality Standards</p>
+    </div>
+</section>
+
+<!-- Main Image Showcase -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Main Installation View</h2>
+            <p class="section-subtitle">Professional elevator installation showcasing precision engineering and quality craftsmanship</p>
+        </div>
+        
+        <div class="main-image-showcase">
+            <img src="/instaletion/instaletion.jpg" alt="Main Elevator Installation" class="main-showcase-image">
+        </div>
+    </div>
+</section>
+
+<!-- Installation Gallery -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Installation Gallery</h2>
+            <p class="section-subtitle">Comprehensive view of installation stages and components</p>
+        </div>
+        
+        <div class="installation-gallery">
+            <div class="gallery-item fade-in">
+                <img src="/instaletion/instaletion12.jpg" alt="Installation Stage 12" class="gallery-image">
+                <div class="gallery-caption">
+                    <h3 class="gallery-title">Structural Framework</h3>
+                    <p class="gallery-description">Precision alignment of guide rails and support structures</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item fade-in">
+                <img src="/instaletion/instaletion13.jpg" alt="Installation Stage 13" class="gallery-image">
+                <div class="gallery-caption">
+                    <h3 class="gallery-title">Motor Assembly</h3>
+                    <p class="gallery-description">Traction machine installation with vibration isolation</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item fade-in">
+                <img src="/instaletion/instaletion14.jpg" alt="Installation Stage 14" class="gallery-image">
+                <div class="gallery-caption">
+                    <h3 class="gallery-title">Control Systems</h3>
+                    <p class="gallery-description">Advanced control panel and safety system integration</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item fade-in">
+                <img src="/instaletion/instaletion15.jpg" alt="Installation Stage 15" class="gallery-image">
+                <div class="gallery-caption">
+                    <h3 class="gallery-title">Car Installation</h3>
+                    <p class="gallery-description">Cabin assembly and interior finishing</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item fade-in">
+                <img src="/instaletion/instaletion16.jpg" alt="Installation Stage 16" class="gallery-image">
+                <div class="gallery-caption">
+                    <h3 class="gallery-title">Door Systems</h3>
+                    <p class="gallery-description">Automated door operator and landing door setup</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item fade-in">
+                <img src="/instaletion/instaletion17.avif" alt="Installation Stage 17" class="gallery-image">
+                <div class="gallery-caption">
+                    <h3 class="gallery-title">Safety Integration</h3>
+                    <p class="gallery-description">Safety gear and emergency system installation</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item fade-in">
+                <img src="/instaletion/instaletion18.webp" alt="Installation Stage 18" class="gallery-image">
+                <div class="gallery-caption">
+                    <h3 class="gallery-title">Final Testing</h3>
+                    <p class="gallery-description">Commissioning and quality assurance procedures</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Detailed Installation Process -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Complete Installation Process</h2>
+            <p class="section-subtitle">20+ detailed technical steps ensuring premium quality and safety standards</p>
+        </div>
+        
+        <div class="process-grid">
+            <!-- Process Card 1 -->
+            <div class="process-card">
+                <div class="process-number">1</div>
+                <h3 class="process-title">Site Preparation & Structural Verification</h3>
+                <p class="process-description">
+                    Before any equipment arrives, the site must be surveyed and prepared. Technicians check shaft dimensions, pit depth, overhead clearance, slab strength, and alignment with architectural drawings to ensure compatibility with the selected elevator model.
+                </p>
+                <p class="process-details">
+                    Any discrepancies (e.g., insufficient overhead or shallow pit) are recorded and corrected—this may involve structural strengthening, rebar placement, or concrete modification. Surveyors also verify access for cranes, delivery vehicles, and storage of heavy components. A formal sign-off is obtained from structural/architect teams before proceeding to avoid rework.
+                </p>
+            </div>
+            
+            <!-- Process Card 2 -->
+            <div class="process-card">
+                <div class="process-number">2</div>
+                <h3 class="process-title">Electrical Supply Setup</h3>
+                <p class="process-description">
+                    A dedicated power feed sized to the elevator motor and control equipment is installed, complete with proper earthing and surge protection. This includes a main isolator, circuit breakers, and a distribution board located near the control cabinet for quick shutdown during maintenance.
+                </p>
+                <p class="process-details">
+                    Cable routing is planned for minimal EMI and mechanical protection—armored or tray-mounted cables are used where necessary. Voltage and phase rotation are verified using meters, and temporary power for testing is provided separately. Documentation of cable sizes, breaker ratings, and earthing resistance is included in the handover.
+                </p>
+            </div>
+            
+            <!-- Process Card 3 -->
+            <div class="process-card">
+                <div class="process-number">3</div>
+                <h3 class="process-title">Control Panel Installation</h3>
+                <p class="process-description">
+                    The controller cabinet houses the logic board, VVVF drive (if used), relays, contactors, and safety circuitry; it must be mounted on a stable, accessible wall or recess adjacent to the shaft. Installers secure the cabinet, mount PCBs on standoffs, and run the major power and signal cables into labeled glands.
+                </p>
+                <p class="process-details">
+                    Inside, wiring is routed neatly and tied down—each terminal is labeled per the wiring diagram to facilitate commissioning and future troubleshooting. Environmental protections (IP rating, ventilation, dust filters) are checked, and cabinet earthing is verified to protect electronics.
+                </p>
+            </div>
+            
+            <!-- Process Card 4 -->
+            <div class="process-card">
+                <div class="process-number">4</div>
+                <h3 class="process-title">Machine Assembly (MR/MRL Type)</h3>
+                <p class="process-description">
+                    For Machine-Room-Less (MRL) installations the traction machine and motor are installed within the shaft or on a car top, saving building space. Technicians hoist the motor/gear assembly into position, secure it to mounting plates, and align the traction sheave with laser tools to ensure correct rope contact.
+                </p>
+                <p class="process-details">
+                    Vibration isolation pads are fitted to reduce noise transmission to the building. All rotating assemblies are checked for axial and radial runout, and coupling torque is set to spec. Final mechanical covers and guards are fitted before electrical connection.
+                </p>
+            </div>
+            
+            <!-- Process Card 5 -->
+            <div class="process-card">
+                <div class="process-number">5</div>
+                <h3 class="process-title">Guide Rail Installation</h3>
+                <p class="process-description">
+                    Guide rails for the car and counterweight are set with high precision using plumb lines, spirit levels, and laser alignment tools. Rails are bolted to shaft walls with bracket spacings and anchors specified for dynamic loads; torque values for anchor bolts are recorded.
+                </p>
+                <p class="process-details">
+                    Rail parallelism and verticality tolerances are measured at multiple points to avoid binding or excessive wear. Guide shoes and rollers are later adjusted for proper clearance and lubrication paths are planned. A final rail alignment report documents measurements and corrective actions taken.
+                </p>
+            </div>
+            
+            <!-- Process Card 6 -->
+            <div class="process-card">
+                <div class="process-number">6</div>
+                <h3 class="process-title">Lift Car Frame Assembly</h3>
+                <p class="process-description">
+                    The car sling and frame form the structural basis for the cabin and are assembled on a flat, level working area before lifting into the shaft. Structural welds and bolted connections are inspected to ensure they meet design loads. Safety gear mounts and buffer attachment points are verified for alignment.
+                </p>
+                <p class="process-details">
+                    Technicians test-fit flooring, subfloor fixation points, and anchor positions for the cabin finish. Lifting eyes and rigging points are checked for certification; the assembled frame is then carefully hoisted into position and anchored to the guide rails.
+                </p>
+            </div>
+            
+            <!-- Process Card 7 -->
+            <div class="process-card">
+                <div class="process-number">7</div>
+                <h3 class="process-title">Cabin Installation</h3>
+                <p class="process-description">
+                    Interior cabin fit-out involves installing panels, flooring, ceiling, lighting, handrails, mirrors, and finishing trims. Materials are selected for fire rating, wear resistance, and aesthetics; fasteners are usually anti-tamper type and concealed where possible.
+                </p>
+                <p class="process-details">
+                    Fitters ensure all panels align with the car frame and that floor finishing matches threshold levels at landings. Lighting and ventilation are connected and tested for correct operation and emergency power fallback. Final cosmetic inspection includes gap checks, scratch inspection, and polish.
+                </p>
+            </div>
+            
+            <!-- Process Card 8 -->
+            <div class="process-card">
+                <div class="process-number">8</div>
+                <h3 class="process-title">Door Operator & Landing Door Setup</h3>
+                <p class="process-description">
+                    Door operator units are mounted and aligned so the car doors and landing doors open and close smoothly without jerks. Installers adjust belt or gear tensions on the operator and set travel limits and soft-start/stop parameters in the door controller.
+                </p>
+                <p class="process-details">
+                    Landing door frames are shimmed and anchored to ensure consistent sash alignment; safety interlocks and door contacts are installed and tested. Photocells, edge sensors, or light curtains are adjusted to prevent door closure on obstructions. A full sequence test ensures synchronization between car and landing doors.
+                </p>
+            </div>
+            
+            <!-- Process Card 9 -->
+            <div class="process-card">
+                <div class="process-number">9</div>
+                <h3 class="process-title">Counterweight Installation</h3>
+                <p class="process-description">
+                    Counterweights are installed to balance the car, reducing motor load and improving ride quality. Weights are assembled in their cradle, secured with bolts and anti-vibration pads, and fitted with rollers that run along the counterweight guide rails.
+                </p>
+                <p class="process-details">
+                    The total counterweight mass is verified against design calculations, and rope attachment points are checked for slippage and correct lash length. Safety inspections confirm that counterweight restrainers and guide shoe wear plates are in place. Final balancing runs confirm nominal motor torque at idle.
+                </p>
+            </div>
+            
+            <!-- Process Card 10 -->
+            <div class="process-card">
+                <div class="process-number">10</div>
+                <h3 class="process-title">Roping & Traction Setup</h3>
+                <p class="process-description">
+                    Hoist ropes are looped over the traction sheave and attached to the car and counterweight using clamps or wedge sockets per manufacturer instructions. Proper rope dressing on the sheave groove is ensured to avoid premature wear; rope tension is measured and set to recommended preload values.
+                </p>
+                <p class="process-details">
+                    Sheave groove condition, lubrication, and bearings are inspected. For multi-rope systems, tension uniformity is confirmed. The rope safety factor is calculated and documented before dynamic testing.
+                </p>
+            </div>
+            
+            <!-- Process Card 11 -->
+            <div class="process-card">
+                <div class="process-number">11</div>
+                <h3 class="process-title">Safety System Integration</h3>
+                <p class="process-description">
+                    Critical safety devices—overspeed governor, safety gear, slack rope switches, door locks, and buffers—are integrated into the final control logic and physically tested. The governor is connected to the safety gear mechanism so that excess speed triggers mechanical braking.
+                </p>
+                <p class="process-details">
+                    Door locks are wired into the control circuit to prevent motion if a landing door is not fully closed. Redundant circuits and fail-safe relays are used where regulations require. All safety devices are functionally tested under varied scenarios and recorded in an inspection log.
+                </p>
+            </div>
+            
+            <!-- Process Card 12 -->
+            <div class="process-card">
+                <div class="process-number">12</div>
+                <h3 class="process-title">Wiring & Circuit Connections</h3>
+                <p class="process-description">
+                    All components are wired to the control cabinet—motor power, brake circuits, encoder or resolver signals, door operator, and sensors—using color-coded, labeled cables. Cable trays and conduits protect wiring from mechanical damage and moisture.
+                </p>
+                <p class="process-details">
+                    Termination quality is checked: crimped lugs, ferrules, and proper torque at terminal blocks to prevent overheating. Shielded pairs are used for encoder and communication lines, grounded at one end to prevent loops. A continuity and insulation resistance test is performed on all major circuits.
+                </p>
+            </div>
+            
+            <!-- Process Card 13 -->
+            <div class="process-card">
+                <div class="process-number">13</div>
+                <h3 class="process-title">Control System Programming</h3>
+                <p class="process-description">
+                    Programmers configure the controller for parameters such as travel speed, acceleration/deceleration ramps, leveling offsets, door timing, and traffic logic (e.g., collective, zoning). Encoder counts per floor and leveling tolerances are entered to achieve millimeter-level stops.
+                </p>
+                <p class="process-details">
+                    Safety timers and fault thresholds are set to manufacturer and regulatory defaults, then tuned in the field. Software backups are made and stored with versioning. Commissioning logs record parameter values and any deviations from factory presets.
+                </p>
+            </div>
+            
+            <!-- Process Card 14 -->
+            <div class="process-card">
+                <div class="process-number">14</div>
+                <h3 class="process-title">Landing Operating Panel (LOP) Fixing</h3>
+                <p class="process-description">
+                    Hall call stations and floor indicators are fixed at each landing at ergonomic heights and wired back to the controller with labeled cabling. Installers ensure tasteful placement for visibility and that indicators align to floor numbering.
+                </p>
+                <p class="process-details">
+                    Buttons have mechanical and electrical checks for debounce and durability; illuminated buttons are tested for correct polarity and voltage. LOPs are integrated with the access control or card reader systems if required. Final inspection ensures consistent tactile feel and correct indicator logic.
+                </p>
+            </div>
+            
+            <!-- Process Card 15 -->
+            <div class="process-card">
+                <div class="process-number">15</div>
+                <h3 class="process-title">Car Operating Panel (COP) Installation</h3>
+                <p class="process-description">
+                    The interior COP, containing floor buttons, emergency alarm, door open/close buttons, and displays, is installed with user safety and accessibility in mind (e.g., Braille, tactile indicators). Wiring to the controller is secured and routed to minimize electromagnetic interference.
+                </p>
+                <p class="process-details">
+                    The emergency alarm and telephone interface are connected to building communication (or a service provider) and tested for connectivity and volume. Backlighting and display contrast are tuned for readability under varying cabin lighting.
+                </p>
+            </div>
+            
+            <!-- Process Card 16 -->
+            <div class="process-card">
+                <div class="process-number">16</div>
+                <h3 class="process-title">Testing of Sensors & Switches</h3>
+                <p class="process-description">
+                    All sensors (door edges, presence detectors, limit switches, slack rope, load cells) are methodically tested for correct actuation range and fault behavior. Calibration procedures are followed for load sensors and leveling sensors to ensure accuracy.
+                </p>
+                <p class="process-details">
+                    Redundancy checks ensure that single-sensor failures lead to safe states, not uncontrolled motion. Diagnostic tools and oscilloscopes may be used to verify signal integrity. A sensor function matrix is compiled for the commissioning dossier.
+                </p>
+            </div>
+            
+            <!-- Process Card 17 -->
+            <div class="process-card">
+                <div class="process-number">17</div>
+                <h3 class="process-title">Motor & Drive Testing</h3>
+                <p class="process-description">
+                    The motor and VVVF (variable voltage variable frequency) drive undergo no-load and loaded runs to verify torque curves, stability, and thermal performance. Parameters like slip compensation, regenerative braking, and current limits are tuned for smooth starts and stops with minimal jerk.
+                </p>
+                <p class="process-details">
+                    Thermal protections and current sensors are checked to ensure tripping thresholds work correctly. Vibration analysis and acoustic measurements confirm no abnormal noises or resonances. Results are logged and compared against manufacturer specifications.
+                </p>
+            </div>
+            
+            <!-- Process Card 18 -->
+            <div class="process-card">
+                <div class="process-number">18</div>
+                <h3 class="process-title">Emergency Rescue System Setup</h3>
+                <p class="process-description">
+                    An Automatic Rescue Device (ARD) or equivalent is wired and configured so that, during power loss, the system uses stored energy (batteries or capacitors) to safely move the car to the nearest landing and open doors. The device is tested in controlled conditions, simulating mains failure and restoring to verify safe behavior.
+                </p>
+                <p class="process-details">
+                    Manual rescue procedures are documented and a trained technician demonstrates the manual operation for building staff. Indicators and alarms for ARD status are added to the panel.
+                </p>
+            </div>
+            
+            <!-- Process Card 19 -->
+            <div class="process-card">
+                <div class="process-number">19</div>
+                <h3 class="process-title">Communication System Installation</h3>
+                <p class="process-description">
+                    The cabin communication system (hardwired intercom or cellular/GSM dialer) is installed for occupant safety and maintenance calls. Wiring, microphone placement, and speaker levels are adjusted for clarity; redundant paths (e.g., both wired and GSM) are recommended for reliability.
+                </p>
+                <p class="process-details">
+                    Integration with a centralized building management or security center is verified, including automatic reporting of faults. Periodic test calls and SIM card activations (if GSM) are documented in the operation manual.
+                </p>
+            </div>
+            
+            <!-- Process Card 20 -->
+            <div class="process-card">
+                <div class="process-number">20</div>
+                <h3 class="process-title">Final Levelling Adjustment</h3>
+                <p class="process-description">
+                    Precision leveling at each floor is performed using the encoder coupled with micro-adjustments in the drive or mechanical shims. Leveling tolerances are typically within a few millimeters to prevent trip hazards; these values are verified with feeler gauges and digital measuring tools.
+                </p>
+                <p class="process-details">
+                    Tests include repeated starts and stops to confirm consistent behavior under varying loads. Any persistent overshoot/undershoot is debugged—possible causes include encoder miscounts, brake drag, or parameter mismatch.
+                </p>
+            </div>
+            
+            <!-- Process Card 21 -->
+            <div class="process-card">
+                <div class="process-number">21</div>
+                <h3 class="process-title">Full Load Testing</h3>
+                <p class="process-description">
+                    The lift is tested at and beyond rated load conditions to verify stability, braking effectiveness, speed control, and safety device performance. Test weights or sandbags are used to simulate passengers; runs include emergency stops, leveling checks, door interlocks under load, and system heating under continuous cycles.
+                </p>
+                <p class="process-details">
+                    Vibration and noise levels are monitored to detect imbalance or motor strain. A certification sheet records the number of cycles and measured performance values.
+                </p>
+            </div>
+            
+            <!-- Process Card 22 -->
+            <div class="process-card">
+                <div class="process-number">22</div>
+                <h3 class="process-title">Inspection & Quality Audit</h3>
+                <p class="process-description">
+                    A formal audit inspects electrical drawings, mechanical drawings, test logs, and safety certificates (e.g., EN81, ASME, or local standards). Inspectors verify compliance with statutory regulations—fire safety, emergency egress, and signage—and check maintenance access for all components.
+                </p>
+                <p class="process-details">
+                    Any nonconformance items are listed with corrective action plans and timelines. After resolution, a final acceptance inspection by the client and certifying authority is carried out and documented.
+                </p>
+            </div>
+            
+            <!-- Process Card 23 -->
+            <div class="process-card">
+                <div class="process-number">23</div>
+                <h3 class="process-title">Cleaning & Polishing Work</h3>
+                <p class="process-description">
+                    Post-installation cleaning includes removing grease, welding spatter, and dust from the cabin, doors, and control cabinet; anti-smear finishes are applied to stainless panels if required. Floor thresholds and seals are cleaned and protected to prevent scratches during handover.
+                </p>
+                <p class="process-details">
+                    Protective films may be removed or left per client preference. A cosmetic checklist ensures the cabin meets visual and hygienic standards expected for public or residential use.
+                </p>
+            </div>
+            
+            <!-- Process Card 24 -->
+            <div class="process-card">
+                <div class="process-number">24</div>
+                <h3 class="process-title">Handover Documentation</h3>
+                <p class="process-description">
+                    The handover package contains as-built drawings, wiring diagrams, parameter lists, test certificates, safety compliance documents, maintenance schedules, and an operator's manual. Technicians provide training to building maintenance staff: daily checks, emergency procedures, basic fault codes, and whom to call for service.
+                </p>
+                <p class="process-details">
+                    Warranty, AMC options, and spare parts lists are explained. The final sign-off records the date of commissioning, responsible engineers, and any limitations or pending works.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="section" style="background: linear-gradient(135deg, #001a39 0%, #003366 100%); color: #ffffff;">
+    <div class="container" style="text-align: center;">
+        <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Professional Installation Excellence</h2>
+        <p style="font-size: 1.2rem; margin-bottom: 40px; max-width: 800px; margin-left: auto; margin-right: auto;">
+            Our installation process follows international standards and best practices, ensuring safety, reliability, and optimal performance for every elevator system we install.
+        </p>
+        <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+            <a href="/#contact" class="btn" style="background: #d9b44a; color: #001a39; padding: 15px 30px; text-decoration: none; border-radius: 30px; font-weight: 600; transition: all 0.3s ease;">
+                Request Installation Quote
+            </a>
+            <a href="/" class="btn" style="background: transparent; color: #ffffff; border: 2px solid #ffffff; padding: 13px 30px; text-decoration: none; border-radius: 30px; font-weight: 600; transition: all 0.3s ease;">
+                Back to Home
+            </a>
+        </div>
+    </div>
+</section>
+
+<script>
+// Add fade-in animation on scroll
+window.addEventListener('scroll', function() {
+    const elements = document.querySelectorAll('.fade-in');
+    elements.forEach(element => {
+        const rect = element.getBoundingClientRect();
+        const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
+        if (isVisible) {
+            element.style.opacity = '1';
+            element.style.transform = 'translateY(0)';
+        }
+    });
+});
+
+// Initialize fade-in elements
+document.addEventListener('DOMContentLoaded', function() {
+    const fadeElements = document.querySelectorAll('.fade-in');
+    fadeElements.forEach(element => {
+        element.style.opacity = '0';
+        element.style.transform = 'translateY(30px)';
+        element.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+    });
+    
+    // Trigger initial check
+    window.dispatchEvent(new Event('scroll'));
+});
+</script>

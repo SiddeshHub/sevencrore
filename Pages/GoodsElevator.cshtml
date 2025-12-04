@@ -1,0 +1,851 @@
+@page
+@model GoodsElevatorModel
+@{
+    ViewData["Title"] = "Goods Elevator - Seven Crores Elevators";
+    Layout = "_Layout";
+}
+
+<style>
+/* Modern Professional Design System */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: #f8f9fa;
+}
+
+/* Modern Hero Section */
+.hero-modern {
+    height: 70vh;
+    background: linear-gradient(rgba(0, 26, 57, 0.7), rgba(0, 26, 57, 0.8)), url('/goods_9ij.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content-modern {
+    max-width: 800px;
+    padding: 0 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-title-modern {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    background: linear-gradient(135deg, #d9b44a, #f4d03f);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-subtitle-modern {
+    font-size: 1.3rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Modern Section Styles */
+.section-modern {
+    padding: 60px 0;
+    background: #ffffff;
+}
+
+.section-modern:nth-child(even) {
+    background: #f8f9fa;
+}
+
+.container-modern {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-header-modern {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title-modern {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #001a39;
+    margin-bottom: 15px;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title-modern::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #d9b44a, #f4d03f);
+    border-radius: 2px;
+}
+
+.section-subtitle-modern {
+    font-size: 1.2rem;
+    color: #666;
+    font-weight: 400;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Overview Central Layout */
+.overview-central-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin: 50px 0;
+}
+
+.content-row-middle {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 30px;
+    align-items: center;
+}
+
+.content-block-top,
+.content-block-bottom {
+    display: flex;
+    justify-content: center;
+}
+
+.content-block-left,
+.content-block-right {
+    display: flex;
+    justify-content: center;
+}
+
+.feature-block {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    max-width: 400px;
+}
+
+.feature-block::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, #d9b44a, #f4d03f);
+}
+
+.feature-block:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+.feature-block-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #001a39;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.feature-block-title::before {
+    content: '▶';
+    color: #d9b44a;
+    margin-right: 10px;
+    font-size: 0.8rem;
+}
+
+.feature-block-description {
+    color: #666;
+    line-height: 1.7;
+    font-size: 1.05rem;
+}
+
+/* Central Image */
+.central-image-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.central-image-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 700px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+    border: 3px solid #ffffff;
+    background: #ffffff;
+}
+
+.central-image {
+    width: 100%;
+    height: 650px;
+    object-fit: contain;
+    display: block;
+}
+
+.image-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0, 26, 57, 0.9), transparent);
+    padding: 30px 20px 20px;
+    color: #ffffff;
+}
+
+.overlay-content h4 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #ffffff;
+}
+
+.overlay-content p {
+    font-size: 1.1rem;
+    color: #d9b44a;
+    font-weight: 500;
+}
+
+/* Advantages Section */
+.advantages-section {
+    margin-top: 60px;
+    text-align: center;
+}
+
+.advantages-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #001a39;
+    margin-bottom: 30px;
+    position: relative;
+    display: inline-block;
+}
+
+.advantages-title::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, #d9b44a, #f4d03f);
+    border-radius: 2px;
+}
+
+.advantages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.advantage-item {
+    display: flex;
+    align-items: center;
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 4px solid #d9b44a;
+    transition: all 0.3s ease;
+}
+
+.advantage-item:hover {
+    background: #ffffff;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+}
+
+.advantage-icon {
+    font-size: 1.5rem;
+    margin-right: 15px;
+    color: #d9b44a;
+}
+
+.advantage-text {
+    font-size: 1rem;
+    color: #333;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+/* Technical Specifications Full Image Design */
+.tech-specs-image-container {
+    position: relative;
+    width: 100%;
+    margin: 40px 0;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+}
+
+.tech-specs-main-image {
+    width: 100%;
+    height: 800px;
+    object-fit: contain;
+    display: block;
+    background: #ffffff;
+}
+
+.specs-overlay-grid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr;
+    gap: 20px;
+    padding: 30px;
+    pointer-events: none;
+}
+
+.spec-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+    pointer-events: all;
+    max-width: 280px;
+}
+
+.spec-card:hover {
+    background: rgba(255, 255, 255, 0.98);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* Card Positioning */
+.spec-card-top-left {
+    justify-self: start;
+    align-self: start;
+}
+
+.spec-card-top-right {
+    justify-self: end;
+    align-self: start;
+}
+
+.spec-card-middle-left {
+    justify-self: start;
+    align-self: center;
+}
+
+.spec-card-middle-right {
+    justify-self: end;
+    align-self: center;
+}
+
+.spec-card-bottom-left {
+    justify-self: start;
+    align-self: end;
+}
+
+.spec-card-bottom-right {
+    justify-self: end;
+    align-self: end;
+}
+
+/* Card Content */
+.spec-card-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.spec-icon {
+    font-size: 1.5rem;
+    color: #d9b44a;
+    margin-right: 10px;
+}
+
+.spec-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #001a39;
+    margin: 0;
+}
+
+.spec-value {
+    font-size: 1rem;
+    color: #333;
+    font-weight: 500;
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* Features Grid */
+.features-grid-modern {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.feature-card-modern {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.feature-card-modern::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #d9b44a, #f4d03f);
+}
+
+.feature-card-modern:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+.feature-icon-modern {
+    font-size: 2.5rem;
+    color: #d9b44a;
+    margin-bottom: 20px;
+}
+
+.feature-title-modern {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #001a39;
+    margin-bottom: 15px;
+}
+
+.feature-description-modern {
+    font-size: 1rem;
+    color: #666;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* Modern Buttons */
+.button-modern {
+    display: inline-block;
+    padding: 15px 35px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 2px solid transparent;
+    margin: 10px;
+}
+
+.button-primary-modern {
+    background: linear-gradient(135deg, #d9b44a, #f4d03f);
+    color: #001a39;
+    box-shadow: 0 8px 25px rgba(217, 180, 74, 0.3);
+}
+
+.button-primary-modern:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 35px rgba(217, 180, 74, 0.4);
+}
+
+.button-secondary-modern {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border: 2px solid #ffffff;
+}
+
+.button-secondary-modern:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* CTA Section */
+.cta-section-modern {
+    background: linear-gradient(135deg, #001a39, #003366);
+    padding: 80px 0;
+    text-align: center;
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-section-modern::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('/goods_90.jpg');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.1;
+    z-index: 0;
+}
+
+.cta-content-modern {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.cta-title-modern {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+.cta-description-modern {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 40px;
+    line-height: 1.6;
+}
+
+/* Responsive Design */
+@@media (max-width: 768px) {
+    .hero-title-modern {
+        font-size: 2.5rem;
+    }
+    
+    .content-row-middle {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .central-image {
+        height: 450px;
+        object-fit: contain;
+    }
+    
+    .feature-block {
+        padding: 20px;
+        max-width: 100%;
+    }
+    
+    .advantages-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .tech-specs-main-image {
+        height: 600px;
+        object-fit: contain;
+    }
+    
+    .specs-overlay-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(6, auto);
+        gap: 15px;
+        padding: 20px;
+    }
+    
+    .spec-card {
+        max-width: 100%;
+        justify-self: center !important;
+        align-self: center !important;
+    }
+    
+    .features-grid-modern {
+        grid-template-columns: 1fr;
+    }
+    
+    .cta-title-modern {
+        font-size: 2rem;
+    }
+}
+</style>
+
+<!-- Modern Hero Section -->
+<section class="hero-modern">
+    <div class="hero-content-modern">
+        <h1 class="hero-title-modern">GOODS ELEVATOR</h1>
+        <p class="hero-subtitle-modern">Heavy-Duty Freight Solutions for Industrial & Commercial Applications</p>
+    </div>
+</section>
+
+<!-- Overview Section -->
+<section class="section-modern">
+    <div class="container-modern">
+        <div class="section-header-modern">
+            <h2 class="section-title-modern">Overview</h2>
+            <p class="section-subtitle-modern">Specialized Cargo Transportation Systems</p>
+        </div>
+        
+        <!-- Central Layout with Image and Surrounding Blocks -->
+        <div class="overview-central-layout">
+            <!-- Top Row: High Load Capacity -->
+            <div class="content-block-top">
+                <div class="feature-block">
+                    <h3 class="feature-block-title">High Load Capacity</h3>
+                    <p class="feature-block-description">
+                        Goods lifts are engineered to handle heavy loads ranging from a few hundred kilograms to several tons, depending on operational requirements. These robust systems ensure efficient material handling for industrial applications.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Middle Row: Left Block, Central Image, Right Block -->
+            <div class="content-row-middle">
+                <!-- Left: Robust Size & Construction -->
+                <div class="content-block-left">
+                    <div class="feature-block">
+                        <h3 class="feature-block-title">Robust Size & Construction</h3>
+                        <p class="feature-block-description">
+                            These elevators are built with larger cabins, reinforced structures, and durable materials to support the safe movement of bulky goods and heavy equipment in demanding industrial environments.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Center: Main Image -->
+                <div class="central-image-container">
+                    <div class="central-image-wrapper">
+                        <img src="/goods_89i.jpg" alt="Goods Elevator Overview" class="central-image">
+                        <div class="image-overlay">
+                            <div class="overlay-content">
+                                <h4>Goods Elevator</h4>
+                                <p>Heavy-Duty Cargo Transportation</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right: Loading & Unloading Efficiency -->
+                <div class="content-block-right">
+                    <div class="feature-block">
+                        <h3 class="feature-block-title">Loading & Unloading Efficiency</h3>
+                        <p class="feature-block-description">
+                            They come with wide doors, ramps, and heavy-duty interior finishes to facilitate smooth loading and unloading operations, maximizing productivity in warehouse and distribution settings.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bottom Row: Advanced Control Systems -->
+            <div class="content-block-bottom">
+                <div class="feature-block">
+                    <h3 class="feature-block-title">Advanced Control Systems</h3>
+                    <p class="feature-block-description">
+                        Modern goods lifts include user-friendly control panels, automated floor selection, and efficient lift movement systems to enable easy operation and precise control over cargo transportation.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Key Advantages Section -->
+        <div class="advantages-section">
+            <h3 class="advantages-title">Key Advantages</h3>
+            <div class="advantages-grid">
+                <div class="advantage-item">
+                    <span class="advantage-icon">🏭</span>
+                    <span class="advantage-text">Ideal for warehouses, factories, and distribution centers</span>
+                </div>
+                <div class="advantage-item">
+                    <span class="advantage-icon">⚙️</span>
+                    <span class="advantage-text">Heavy-duty construction for maximum durability</span>
+                </div>
+                <div class="advantage-item">
+                    <span class="advantage-icon">📦</span>
+                    <span class="advantage-text">Large cabin sizes for bulky cargo transportation</span>
+                </div>
+                <div class="advantage-item">
+                    <span class="advantage-icon">🔒</span>
+                    <span class="advantage-text">Comprehensive safety features for secure operations</span>
+                </div>
+                <div class="advantage-item">
+                    <span class="advantage-icon">🎛️</span>
+                    <span class="advantage-text">Advanced control systems for efficient operation</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Technical Specifications Section -->
+<section class="section-modern">
+    <div class="container-modern">
+        <div class="section-header-modern">
+            <h2 class="section-title-modern">Technical Specifications</h2>
+            <p class="section-subtitle-modern">Heavy-Duty Engineering for Maximum Performance</p>
+        </div>
+        
+        <!-- Full Image with Overlay Cards -->
+        <div class="tech-specs-image-container">
+            <img src="/goods_90.jpg" alt="Technical Specifications" class="tech-specs-main-image">
+            
+            <!-- Overlay Content Cards -->
+            <div class="specs-overlay-grid">
+                <!-- Top Left Card -->
+                <div class="spec-card spec-card-top-left">
+                    <div class="spec-card-header">
+                        <span class="spec-icon">⚖️</span>
+                        <h4 class="spec-title">Load Capacity</h4>
+                    </div>
+                    <p class="spec-value">500 - 5000 kg</p>
+                </div>
+                
+                <!-- Top Right Card -->
+                <div class="spec-card spec-card-top-right">
+                    <div class="spec-card-header">
+                        <span class="spec-icon">🚀</span>
+                        <h4 class="spec-title">Speed Range</h4>
+                    </div>
+                    <p class="spec-value">0.3 - 1.0 m/s</p>
+                </div>
+                
+                <!-- Middle Left Card -->
+                <div class="spec-card spec-card-middle-left">
+                    <div class="spec-card-header">
+                        <span class="spec-icon">📐</span>
+                        <h4 class="spec-title">Cabin Dimensions</h4>
+                    </div>
+                    <p class="spec-value">Custom sizes up to 6m × 4m</p>
+                </div>
+                
+                <!-- Middle Right Card -->
+                <div class="spec-card spec-card-middle-right">
+                    <div class="spec-card-header">
+                        <span class="spec-icon">🏗️</span>
+                        <h4 class="spec-title">Construction</h4>
+                    </div>
+                    <p class="spec-value">Heavy-duty steel frame</p>
+                </div>
+                
+                <!-- Bottom Left Card -->
+                <div class="spec-card spec-card-bottom-left">
+                    <div class="spec-card-header">
+                        <span class="spec-icon">🚪</span>
+                        <h4 class="spec-title">Door Type</h4>
+                    </div>
+                    <p class="spec-value">Vertical biparting or sliding</p>
+                </div>
+                
+                <!-- Bottom Right Card -->
+                <div class="spec-card spec-card-bottom-right">
+                    <div class="spec-card-header">
+                        <span class="spec-icon">⚡</span>
+                        <h4 class="spec-title">Power System</h4>
+                    </div>
+                    <p class="spec-value">Industrial-grade traction</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Advanced Features Section -->
+<section class="section-modern">
+    <div class="container-modern">
+        <div class="section-header-modern">
+            <h2 class="section-title-modern">Advanced Features</h2>
+            <p class="section-subtitle-modern">Comprehensive Safety & Performance Systems</p>
+        </div>
+        
+        <div class="features-grid-modern">
+            <div class="feature-card-modern">
+                <div class="feature-icon-modern">🔒</div>
+                <h3 class="feature-title-modern">Enhanced Safety Features</h3>
+                <p class="feature-description-modern">
+                    Safety mechanisms such as emergency stop controls, door interlocks, overload protection, and anti-slip flooring ensure the secure handling of materials and equipment during all operations.
+                </p>
+            </div>
+            
+            <div class="feature-card-modern">
+                <div class="feature-icon-modern">🎛️</div>
+                <h3 class="feature-title-modern">Advanced Control Systems</h3>
+                <p class="feature-description-modern">
+                    Modern goods lifts include user-friendly control panels, automated floor selection, and efficient lift movement systems to enable easy operation and precise control over cargo transportation.
+                </p>
+            </div>
+            
+            <div class="feature-card-modern">
+                <div class="feature-icon-modern">🔧</div>
+                <h3 class="feature-title-modern">Customization Options</h3>
+                <p class="feature-description-modern">
+                    Goods lifts can be customized based on cabin size, load capacity, door type, and installation environment to meet specific operational needs and facility requirements.
+                </p>
+            </div>
+            
+            <div class="feature-card-modern">
+                <div class="feature-icon-modern">🏗️</div>
+                <h3 class="feature-title-modern">Installation Flexibility</h3>
+                <p class="feature-description-modern">
+                    These elevators can be installed in loading bays, mezzanine floors, storage areas, and multi-level industrial spaces, providing versatile solutions for various facility layouts.
+                </p>
+            </div>
+            
+            <div class="feature-card-modern">
+                <div class="feature-icon-modern">📋</div>
+                <h3 class="feature-title-modern">Regulatory Compliance</h3>
+                <p class="feature-description-modern">
+                    All designs and installations comply with local and international safety standards, ensuring safe operation for both operators and transported materials in industrial environments.
+                </p>
+            </div>
+            
+            <div class="feature-card-modern">
+                <div class="feature-icon-modern">🏢</div>
+                <h3 class="feature-title-modern">Industrial Applications</h3>
+                <p class="feature-description-modern">
+                    Perfectly suited for warehouses, factories, distribution centers, logistics hubs, and retail storage facilities requiring efficient material handling solutions.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action Section -->
+<section class="cta-section-modern">
+    <div class="cta-content-modern">
+        <h2 class="cta-title-modern">Optimize Your Material Handling Operations</h2>
+        <p class="cta-description-modern">
+            Discover how our Goods Elevator systems can enhance your facility's efficiency, safety, and productivity with heavy-duty cargo transportation solutions designed for industrial and commercial applications.
+        </p>
+        <div>
+            <a href="#contact" class="button-modern button-primary-modern">Get Quote</a>
+            <a href="/" class="button-modern button-secondary-modern">Back to Home</a>
+        </div>
+    </div>
+</section>

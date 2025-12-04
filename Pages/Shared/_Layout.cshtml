@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <meta name="description" content="Seven Crores Elevators - Premier manufacturer of high-quality elevator systems. Taking You Higher Together with innovative vertical transportation solutions." />
+    <meta name="keywords" content="elevators, lifts, residential elevators, commercial elevators, hospital elevators, industrial elevators, elevator manufacturer" />
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="~/css/styles.css" asp-append-version="true" />
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="top-bar-content">
+            <div class="top-bar-left">
+                <div class="social-icons">
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                </div>
+                <a href="tel:+919740461491" class="top-bar-item">
+                    <i class="fas fa-phone"></i>
+                    <span>+91-9740461491</span>
+                </a>
+                <a href="mailto:websupport@sevendal.com" class="top-bar-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>websupport@sevendal.com</span>
+                </a>
+            </div>
+            <div class="top-bar-right">
+                <div class="top-bar-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Davanagere</span>
+                </div>
+                <div class="auth-links">
+                    <a href="#"><i class="fas fa-search"></i></a>
+                    <a href="#"><i class="far fa-heart"></i></a>
+                    <a href="#"><i class="fas fa-user"></i> Log In | Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20,80 L20,20 L50,10 L80,20 L80,80 Z" fill="#116466"/>
+                    <rect x="35" y="30" width="10" height="15" fill="#d9b44a"/>
+                    <rect x="55" y="30" width="10" height="15" fill="#d9b44a"/>
+                    <rect x="35" y="50" width="10" height="15" fill="#d9b44a"/>
+                    <rect x="55" y="50" width="10" height="15" fill="#d9b44a"/>
+                </svg>
+                <div class="logo-text">
+                    Seven_Crores<span>Elevators</span>
+                </div>
+            </div>
+            <button class="nav-toggle" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul>
+                    <li><a href="/">HOME</a></li>
+                    <li><a href="/#about">ABOUT US</a></li>
+                    <li><a href="/#products">PRODUCTS</a></li>
+                    <li><a href="/ElevatorDoors">DOORS</a></li>
+                    <li><a href="/#features">SERVICES</a></li>
+                    <li><a href="/#projects">GALLERY</a></li>
+                    <li><a href="/#technology">VIDEOS</a></li>
+                    <li><a href="/#quality">TESTIMONIALS</a></li>
+                    <li><a href="/#contact">CONTACT US</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        @RenderBody()
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Seven Crores</h3>
+                <p>Leading manufacturer of premium elevator systems, committed to excellence in vertical transportation. Taking You Higher Together.</p>
+                <div class="social-icons" style="margin-top: 20px;">
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="/#about">About Us</a></li>
+                    <li><a href="/#products">Our Products</a></li>
+                    <li><a href="/#features">Services</a></li>
+                    <li><a href="/#quality">Quality & Safety</a></li>
+                    <li><a href="/#contact">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Our Products</h3>
+                <ul class="footer-links">
+                    <li><a href="/#products">Residential Elevators</a></li>
+                    <li><a href="/#products">Commercial Elevators</a></li>
+                    <li><a href="/#products">Hospital Elevators</a></li>
+                    <li><a href="/#products">Industrial Elevators</a></li>
+                    <li><a href="/#products">Car Elevators</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-map-marker-alt" style="color: var(--gold); margin-right: 10px;"></i> Industrial Area, Phase-2<br>Your City, State - 110001</p>
+                <p><i class="fas fa-phone" style="color: var(--gold); margin-right: 10px;"></i> +91-9740461491</p>
+                <p><i class="fas fa-envelope" style="color: var(--gold); margin-right: 10px;"></i> websupport@sevendal.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Seven Crores Elevators. All Rights Reserved. | Taking You Higher Together</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="~/js/main.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
